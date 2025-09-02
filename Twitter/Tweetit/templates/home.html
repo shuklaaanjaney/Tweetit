@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block navbar %}{% endblock %}  <!-- Remove navbar on landing page -->
+
+{% block content %}
+<div class="container-fluid vh-100">
+  <div class="row h-100">
+
+    <!-- Left Section (Welcome Text) -->
+    <div class="col-md-7 d-flex flex-column justify-content-center align-items-start px-5"
+         style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);">
+
+      <h1 class="display-2 fw-bold mb-3" style="color: #00ef9f; text-shadow: 0 0 15px #00ef9f;">
+        Welcome to <span style="color: #FFD700;">TweetIt</span> 
+      </h1>
+      <p class="lead mb-4" style="max-width: 600px; color: #c9d1d9;">
+        Share your thoughts, images, and videos with the world. Connect, express, and engage in a vibrant community.
+      </p>
+      <a href="{% url 'tweet_list' %}" class="btn btn-lg px-4"
+         style="background-color: #00ef9f; color: #000; font-weight: 600; border-radius: 50px; box-shadow: 0 0 15px #00ef9f; transition: 0.3s;">
+        🚀 Start Browsing Tweets
+      </a>
+    </div>
+
+    <!-- Right Section (Login/Register Card) -->
+    <div class="col-md-5 d-flex justify-content-center align-items-center"
+         style="background-color: #0d1117;">
+
+      <div class="card shadow-lg border-0 p-4" style="width: 360px; border-radius: 20px; background-color: #161b22;">
+        <h3 class="text-center mb-4 fw-bold" style="color: #00ef9f; text-shadow: 0 0 10px #00ef9f;">
+          Get Started
+        </h3>
+        <a href="{% url 'login' %}" class="btn btn-lg w-100 mb-3"
+           style="background-color: #00ef9f; color: #000; font-weight: 600; border-radius: 50px; box-shadow: 0 0 15px #00ef9f; transition: 0.3s;">
+          🔑 Login
+        </a>
+        <a href="{% url 'register' %}" class="btn btn-outline-success btn-lg w-100"
+           style="border-color: #00ef9f; color: #00ef9f; font-weight: 600; border-radius: 50px; box-shadow: 0 0 10px rgba(0,239,159,0.5); transition: 0.3s;">
+          📝 SignUp
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Hover & Glow Effects -->
+<style>
+  .btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #00ef9f, 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 0 15px #00ef9f, 0 2px 5px rgba(0,0,0,0.3);
+  }
+
+  .display-2 {
+    animation: glowText 2s infinite alternate;
+  }
+
+  @keyframes glowText {
+    0% { text-shadow: 0 0 10px #00ef9f; }
+    100% { text-shadow: 0 0 25px #00ef9f; }
+  }
+</style>
+{% endblock %}
+
+
+
+
+
+
+

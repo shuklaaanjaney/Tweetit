@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <!-- Tweet Form Card -->
+      <div class="card shadow-lg rounded-3" style="background-color: #161b22; border-left: 4px solid #00ef9f;">
+        <div class="card-body">
+
+          <!-- Title -->
+          <h5 class="card-title mb-4" style="color: #00ef9f; font-weight: 700;">
+            {% if form.instance.pk %} Edit Tweet {% else %} What's happening? {% endif %}
+          </h5>
+
+          <!-- Tweet Form -->
+          <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% for field in form %}
+              <div class="mb-3">
+                <label class="form-label text-light fw-semibold">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                  <small class="text-secondary d-block">{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                  <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+              </div>
+            {% endfor %}
+
+            <!-- Submit Button -->
+            <button type="submit"
+                    class="btn btn-success rounded-pill px-4 py-2 w-100 shadow-sm"
+                    style="background-color: #00ef9f; color: #000; font-weight: 600; transition: 0.3s;">
+              {% if form.instance.pk %} Update Tweet {% else %} Tweet {% endif %}
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Theme Styling -->
+<style>
+  /* Input & Textarea Styling */
+  input, textarea, select {
+    background-color: #161b22;
+    color: #c9d1d9;
+    border: 1px solid #30363d;
+    border-radius: 50px;
+    padding: 0.5rem 1rem;
+    width: 100%;
+    transition: 0.3s;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: #00ef9f;
+    box-shadow: 0 0 8px rgba(0,239,159,0.5);
+    background-color: #0d1117;
+    outline: none;
+  }
+
+  /* Card hover effect */
+  .card {
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    box-shadow: 0 0 25px rgba(0,239,159,0.6), 0 8px 20px rgba(0,0,0,0.5);
+  }
+
+  /* Button hover */
+  .btn-success:hover {
+    background-color: #2ea043;
+    box-shadow: 0 0 15px #2ea043;
+    transform: scale(1.05);
+  }
+
+  /* Labels */
+  .form-label {
+    font-size: 0.95rem;
+  }
+</style>
+{% endblock %}
+
+

@@ -1,0 +1,103 @@
+{% extends "layout.html" %} 
+{% block navbar %}{% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 90vh; background-color: #0d1117;">
+    <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 450px; width: 100%; background-color: #161b22; border-left: 4px solid #00ef9f;">
+
+        <h2 class="text-center mb-2 fw-bold" style="color: #00ef9f;">
+            Login
+        </h2>
+        <p class="text-center text-light mb-4">
+            Access your account to start tweeting!
+        </p>
+
+        {% if message %}
+            <div class="alert alert-danger rounded-3 text-center">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-light">Username</label>
+                <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-light">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn w-100 py-2 rounded-pill fw-semibold" 
+                    style="background: linear-gradient(135deg, #00ef9f, #2ea043); color: #000;">
+                Login
+            </button>
+        </form>
+
+        <p class="text-center mt-3 mb-0 text-light" style="font-size: 0.9rem;">
+            Don't have an account? 
+            <a href="{% url 'register' %}" class="text-decoration-none" style="color: #00ef9f;">Sign up</a>
+        </p>
+    </div>
+</div>
+
+<style>
+input.form-control {
+    background-color: #161b22 !important;
+    color: #c9d1d9 !important;           /* Input text color */
+    border: 1px solid #30363d !important;
+    border-radius: 50px !important;
+    padding: 0.5rem 1rem !important;
+    width: 100%;
+    transition: 0.3s;
+}
+
+input.form-control::placeholder {
+    color: #8b949e !important;           /* Placeholder color */
+    opacity: 1;
+}
+
+input.form-control:focus {
+    border-color: #00ef9f !important;
+    box-shadow: 0 0 8px rgba(0,239,159,0.5);
+    background-color: #0d1117 !important;
+    color: #c9d1d9 !important;
+    outline: none;
+}
+
+.alert-danger {
+    background-color: #2d2f36;
+    color: #ff6b6b;
+    border: none;
+}
+
+.card {
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 0 25px rgba(0,239,159,0.6), 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px rgba(0,239,159,0.8);
+}
+</style>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+

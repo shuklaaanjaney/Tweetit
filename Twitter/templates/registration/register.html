@@ -1,0 +1,138 @@
+{% extends "layout.html" %}
+
+{% block navbar %}{% endblock %}  {# Hides navbar for clean register page #}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 90vh; background-color: #0d1117;">
+    <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 480px; width: 100%; background-color: #161b22; border-left: 4px solid #00ef9f;">
+
+        <!-- Title -->
+        <h2 class="text-center mb-2 fw-bold" style="color: #00ef9f;">
+            Create Account
+        </h2>
+        <p class="text-center text-light mb-4">
+            Join Tweetit and start sharing your thoughts 🚀
+        </p>
+
+        <!-- Form -->
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- Show errors -->
+            {% if form.errors %}
+                <div class="alert alert-danger rounded-3">
+                    <ul class="mb-0">
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            <!-- Fields -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-light">First Name</label>
+                {{ form.first_name }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-light">Last Name</label>
+                {{ form.last_name }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-light">Username</label>
+                {{ form.username }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-light">Email</label>
+                {{ form.email }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-light">Password</label>
+                {{ form.password1 }}
+                <!-- Password info -->
+                <div class="password-info mt-2 p-2 rounded-3">
+                    <ul class="mb-0" style="padding-left: 20px;">
+                        <li>Password must be at least 8 characters long</li>
+                        <li>Cannot be too common</li>
+                        <li>Cannot be entirely numeric</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-light">Confirm Password</label>
+                {{ form.password2 }}
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn w-100 py-2 rounded-pill fw-semibold" 
+                    style="background: linear-gradient(135deg, #00ef9f, #2ea043); color: #000;">
+                Sign Up
+            </button>
+        </form>
+
+        <!-- Extra links -->
+        <p class="text-center mt-3 mb-0 text-light" style="font-size: 0.9rem;">
+            Already have an account? 
+            <a href="{% url 'login' %}" class="text-decoration-none" style="color: #00ef9f;">Login here</a>
+        </p>
+    </div>
+</div>
+
+<!-- Input styling -->
+<style>
+input, select, textarea {
+    background-color: #161b22 !important;
+    color: #c9d1d9 !important;
+    border: 1px solid #30363d !important;
+    border-radius: 50px !important;
+    padding: 0.5rem 1rem !important;
+    width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #00ef9f !important;
+    box-shadow: 0 0 8px rgba(0,239,159,0.5);
+    background-color: #0d1117 !important;
+    outline: none;
+}
+
+.alert-danger {
+    background-color: #2d2f36;
+    color: #ff6b6b;
+    border: none;
+}
+
+.password-info {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+    font-size: 0.85rem;
+}
+
+.password-info li {
+    margin-bottom: 3px;
+}
+
+.form-label {
+    font-size: 0.95rem;
+}
+
+.card {
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 0 25px rgba(0,239,159,0.6), 0 8px 20px rgba(0,0,0,0.5);
+}
+</style>
+{% endblock %}
+
+
+
+
+
